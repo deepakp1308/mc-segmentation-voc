@@ -1,0 +1,2481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mailchimp Segmentation — HVC Risk Map (18-month VoC analysis)</title>
+<meta name="description" content="18-month Voice of Customer analysis of Mailchimp Segmentation: bugs, barriers, and missing features classified by HVC ($299+/mo MRR) MRR exposure with re-prioritized 3-phase plan." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1116; --ink-2: #1F2937; --muted: #4B5563;
+    --line: #E5E7EB; --line-2: #D1D5DB;
+    --bg: #F8F7F4; --paper: #FFFFFF;
+    --brand: #C28A00; --brand-2: #FF7A1A;
+    --good: #047857; --warn: #B45309; --bad: #B91C1C;
+    --chip: #FFF6D9; --chip-ink: #6B4A00;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; line-height: 1.45; }
+  .toolbar { position: sticky; top: 0; z-index: 10; background: rgba(248,247,244,.92); backdrop-filter: saturate(140%) blur(8px); border-bottom: 1px solid var(--line); }
+  .toolbar-inner { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; gap: 12px; }
+  .brand-mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
+  .brand-dot { width: 10px; height: 10px; border-radius: 3px; background: #FFE01B; box-shadow: 0 0 0 3px rgba(255,224,27,.35); border: 1px solid #C28A00; }
+  .toolbar a.btn, .toolbar button.btn { border: 1px solid var(--line-2); background: var(--paper); color: var(--ink-2); padding: 7px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .toolbar .btn.primary { background: var(--ink); color: white; border-color: var(--ink); }
+  .toolbar .btn:hover { transform: translateY(-1px); }
+  .page-wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+  .page { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 32px 26px; margin-bottom: 22px; }
+  .page-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 16px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 18px; }
+  .eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 30px; line-height: 1.15; margin: 6px 0 4px; letter-spacing: -0.01em; }
+  .subtitle { color: var(--muted); font-size: 14px; }
+  .meta { text-align: right; font-size: 12px; color: var(--muted); }
+  .meta strong { color: var(--ink-2); }
+  @media (max-width: 880px) { .page { padding: 20px; } h1 { font-size: 24px; } .page-head { grid-template-columns: 1fr; } .meta { text-align: left; } }
+  h2 { font-family: 'Source Serif 4', Georgia, serif; font-size: 16px; margin: 0 0 8px; letter-spacing: -0.005em; }
+  h2 .num { display: inline-block; font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 800; color: var(--chip-ink); background: var(--chip); padding: 2px 6px; border-radius: 4px; margin-right: 8px; transform: translateY(-2px); letter-spacing: .08em; }
+  h3 { font-family: 'Source Serif 4', Georgia, serif; font-size: 15px; margin: 0 0 4px; }
+  p { margin: 0 0 8px; font-size: 13.5px; color: var(--ink-2); }
+  ul { margin: 4px 0 8px; padding-left: 18px; }
+  li { font-size: 13px; color: var(--ink-2); margin-bottom: 4px; }
+  li strong { color: var(--ink); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card.tinted { background: #FFFCF0; border-color: #F2E8C2; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .kpi { background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFB 100%); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .kpi .v { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1; color: var(--ink); }
+  .kpi .l { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.3; }
+  @media (max-width: 880px) { .kpi-row { grid-template-columns: 1fr 1fr; } }
+  .source { font-size: 10.5px; color: var(--muted); border-top: 1px dashed var(--line); margin-top: 14px; padding-top: 10px; }
+  .source a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Risk pills + theme cards (matches the parent automation tab styles) */
+  .risk-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; letter-spacing: .04em; }
+  .risk-pill.bug { background: #FFE7E0; color: #9A1F00; }
+  .risk-pill.barrier { background: #FFF1DD; color: #8A4A00; }
+  .risk-pill.missing { background: #EEF0FF; color: #2A1FA8; }
+  .csat-pill { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; font-weight: 600; margin-left: 5px; vertical-align: middle; }
+  .csat-pill.terrible, .csat-pill.muyinsatisfecho, .csat-pill.pessimo { background: #FBE7E8; color: #9A1F00; }
+  .csat-pill.poor, .csat-pill.pocosatisfecho { background: #FEEAD0; color: #8A4A00; }
+  .csat-pill.average { background: #F1F2F4; color: #374151; }
+  .csat-pill.good, .csat-pill.muysatisfecho, .csat-pill.satisfecho { background: #E0F2EA; color: #036A4F; }
+  .csat-pill.excellent { background: #DCFCE7; color: #166534; }
+  .crit-pill { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; font-weight: 700; margin-left: 5px; vertical-align: middle; }
+  .crit-pill.P0 { background: #B91C1C; color: white; }
+  .crit-pill.P1 { background: #DC2626; color: white; }
+  .crit-pill.P2 { background: #F59E0B; color: white; }
+  .crit-pill.P3 { background: #6B7280; color: white; }
+  .prs-pill { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; font-weight: 600; margin-left: 5px; vertical-align: middle; background: #E0F2FE; color: #0C4A6E; }
+  .churn-pill { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; font-weight: 700; margin-left: 5px; vertical-align: middle; background: #FEE2E2; color: #991B1B; }
+  .theme-card { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; background: #FFFEFB; }
+  .theme-card-head { padding: 10px 14px; border-bottom: 1px dashed var(--line); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .theme-card-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .theme-num { display: inline-block; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--ink); color: white; font-size: 11px; font-weight: 700; }
+  .theme-name { font-weight: 600; color: var(--ink); font-size: 14px; }
+  .theme-card-stats { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11.5px; color: var(--muted); }
+  .theme-stat strong { color: var(--ink); }
+  .theme-stat.mrr strong { color: var(--bad); }
+  .theme-stat.churn { background: #FEE2E2; color: #991B1B; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
+  .theme-card-body { padding: 8px 14px 12px; }
+  ol.voc-specifics { list-style: decimal; padding-left: 22px; margin: 6px 0 0; }
+  ol.voc-specifics > li.voc-item { margin-bottom: 10px; padding-left: 4px; }
+  ol.voc-specifics > li.voc-item:last-child { margin-bottom: 0; }
+  .voc-text { font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: var(--ink); margin-bottom: 4px; line-height: 1.4; }
+  .voc-meta { font-size: 11px; color: var(--muted); }
+  .voc-meta a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+  .voc-meta strong { color: var(--ink-2); }
+  .voc-date { color: var(--muted); }
+  .src-badge { display: inline-block; padding: 1px 5px; border-radius: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+  .src-badge.slack { background: #DBEAFE; color: #1E3A8A; }
+
+  /* Phase tables */
+  .phase { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; background: #FAFAFB; }
+  .phase.p1 { border-left: 4px solid var(--bad); background: #FFF8F5; }
+  .phase.p2 { border-left: 4px solid var(--warn); background: #FFFCF0; }
+  .phase.p3 { border-left: 4px solid var(--good); background: #F0F9F4; }
+  .phase .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px; }
+  .phase .horizon { font-size: 11px; color: var(--muted); font-weight: 600; }
+  table.dense { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.dense th, table.dense td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.dense th { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #FAFAFB; }
+
+  /* Quote wall */
+  .quote-wall { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .qw { padding: 12px 14px; border-left: 3px solid var(--bad); background: #FFF5F2; border-radius: 6px; }
+  .qw.mid { border-left-color: var(--warn); background: #FFFCF0; }
+  .qw .q { font-family: 'Source Serif 4', Georgia, serif; font-size: 13px; color: var(--ink); margin: 0 0 4px; line-height: 1.4; }
+  .qw .src-line { font-size: 11px; color: var(--muted); }
+  .qw .src-line a { color: var(--muted); text-decoration: underline; }
+  @media (max-width: 880px) { .quote-wall { grid-template-columns: 1fr; } }
+
+  footer { text-align: center; padding: 24px 20px; color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <div class="brand-mark"><span class="brand-dot"></span> HVC Risk Map · Mailchimp Segmentation · 18-month VoC</div>
+    <div style="display:flex; gap:8px; flex-wrap: wrap;">
+      <a class="btn" href="https://deepakp1308.github.io/klaviyo-flows-competitive-analysis/mailchimp.html#hvcrisk">→ Automation HVC Risk</a>
+      <a class="btn" href="https://deepakp1308.github.io/klaviyo-flows-competitive-analysis/mailchimp.html#navsearchrisk">→ Nav/Search Risk</a>
+      <button class="btn" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- Risk Page 1 -->
+  <section class="page" aria-label="Segmentation Risk Page 1">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">HVC Risk Map · Mailchimp Segmentation · 18-month Slack VoC</div>
+        <h1>What's at <em style="color:#B91C1C;">risk</em> in our HVC base — bugs, barriers &amp; missing features in <em>Segmentation</em> (Audience filters, Tags, Groups, Segment Builder)</h1>
+        <div class="subtitle">Slack-only VoC analysis of <strong>148 negative HVC VoCs</strong> from <strong>148 HVC customers</strong> (every Slack VoC in this scope is from an HVC ≥$299/mo MRR — channel-selection guarantee). <strong>$86,474/mo HVC MRR</strong> is exposed to segmentation pain (≈ <strong>$1,037,688/yr</strong> at full-churn). Re-prioritized across 3 phases by HVC MRR-at-risk.</div>
+      </div>
+      <div class="meta">
+        <div><strong>Window:</strong> Nov 8, 2024 → May 8, 2026 (~18 mo)</div>
+        <div><strong>Sources:</strong> 3 Slack channels (#hvc_feedback, #mc-hvc-escalations, #mc-feedback-summary)</div>
+        <div><strong>Filter:</strong> segmentation / tags / groups / segment-builder + negative sentiment + HVC ($299+/mo)</div>
+        <div><strong>Generated:</strong> May 08, 2026 at 13:12 UTC</div>
+      </div>
+    </header>
+
+    <!-- KPIs -->
+    <div class="kpi-row" style="margin-bottom: 18px;">
+      <div class="kpi"><div class="v">148</div><div class="l">Segmentation negative VoCs (post-dedup, post-bot-filter; from <strong>2,640</strong> raw Slack messages)</div></div>
+      <div class="kpi"><div class="v">148</div><div class="l">HVC customers ($299+/mo MRR) raising segmentation pain — <strong>100%</strong> (channel-selection guarantee)</div></div>
+      <div class="kpi"><div class="v">$86,474</div><div class="l"><strong>Monthly HVC MRR</strong> exposed to segmentation pain (~<strong>$1,037,688/yr</strong> at full-churn risk)</div></div>
+      <div class="kpi"><div class="v">36</div><div class="l">Distinct themes: <strong>7 bugs</strong> · <strong>17 barriers</strong> · <strong>12 missing</strong></div></div>
+    </div>
+
+    <!-- Top-line takeaways -->
+    <div class="card tinted" style="margin-bottom: 14px;">
+      <h2 style="margin-top:0;"><span class="num">★</span>Headline read</h2>
+      <ul style="margin-bottom:0;">
+        <li><strong>Segmentation is structurally underpowered for HVCs.</strong> 86K/mo HVC MRR is exposed across 36 distinct themes — making segmentation the largest single Mailchimp surface VoC pain measured to date (larger than nav/search at $70K/mo and approaching automation at $178K/mo combined Slack+research).</li>
+        <li><strong>The Audience↔Segment↔Tag↔Group conceptual model is the root barrier.</strong> Customers can't tell when to use which primitive; segmented audience names auto-rename to cryptic strings; saved segments overwrite the previous version with no "Save As"; can't review or adjust a segment after setup; tag↔segment↔group nomenclature is "all a bit confusing."</li>
+        <li><strong>The Segment Builder itself has 5+ named UX bugs/barriers</strong> — won't let you exit without saving/cancelling, conditions don't always apply correctly, "Review segment" window is cut off, dropdowns don't populate, A/B testing has missing input fields for advanced segments, and segments routinely "never load" or sit in "still calculating" purgatory.</li>
+        <li><strong>Tag management is a power-user pain point.</strong> No NOT-tagged exclusion (have to filter every single tag explicitly); no folders/grouping; tags don't stay alphabetically sorted (one HVC raised this 14 separate times); auto-complete broken when adding tags to existing contacts; bulk-tag operations fail; tags don't always stick after upload.</li>
+        <li><strong>41 VoCs in 12 missing-feature themes</strong> — most-asked: API access for advanced segments, predictive/AI segments, behavioral/activity-based segmentation, segment folders, comparative reports across multiple segments, geographic/demographic improvements. Many of these explicitly cite Klaviyo's predictive segments as the gap.</li>
+      </ul>
+    </div>
+
+    <!-- BUGS -->
+    <h2><span class="num">A</span><span class="risk-pill bug">BUGS</span>What's broken — every specific segmentation bug, by theme, with the actual customer quotes</h2>
+    <p style="margin-bottom: 12px;">Bugs in this section are issues where segmentation behavior is malfunctioning — wrong count, conditions don't apply, dropdown empty, segment never loads, builder errors, sort/filter resets, tag operations fail. Listed in HVC MRR-at-risk order. Every individual VoC is shown so you can see the exact customer quote, MRR, CSAT pill, and Slack permalink.</p>
+    <div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">1</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Other Segmentation Bugs</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>8</strong> VoCs · <strong>7</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$8,270</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"our segments are still broken. we are unable to send an important email today due to this. very unhappy again."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 1449861</strong> · <strong>$1,658/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-03-01</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772377687242779" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Sorry, I have just wrote something about that the &quot;Review segment&quot; button in the segment builder is disappearing, when having used it and that it could be useful to keep it. 
+
+I would like to kind of adjust myself in thiis regard, that it is disappearing in the result window, where no further adjustments seem to be possible ...
+
+However, in order to use it again, the &quot;Back&quot; button can be clicked from the result window, which might NOT be visible on first glance depending on t…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-07-28</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753695402122429" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The &quot;Date&quot; field (at least sometimes) seems to ask for different formats like either the American one or the European one let&#x27;s say, but then such requests seem not correct and only the opposite ones appear to work! For ex. when the error message is: &quot;2024-01-01 Invalid format: expected dd.mm.yyyy&quot;, then only the exact opposite format seems to work and vice versa ... The error messages appear to be wrong in such cases!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753513589741589" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Lots of bugs &amp; developers are removing useful tools. Bugs are often met in segments and reports"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 20782035</strong> · <strong>$1,260/mo MRR</strong>
+<span class="prs-pill">PRS 4</span>
+ · <span class="voc-date">2026-04-16</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1776378518194509" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Please, please allow us to set account-level defaults for the campaign tracking settings - especially the e-commerce tracking option. Right now one of our integrations (an events ticketing platform) is causing &quot;E-commerce link tracking&quot; to default to ON. As a result, a blank merge field (&quot;[LIST_EMAIL_ID]&quot;) is showing up in our URLs and breaking all of our links. 
+
+We can toggle &quot;E-commerce link tracking&quot; OFF for each campaign, but this is a recipe for failure. It&#x27;s easy to fo…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 93379</strong> · <strong>$978/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-02-13</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771011209547449" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"there must be a bug on your website. I&#x27;m trying to filter my contacts by selecting certain tags, but only one page of the results shows up. I have over 1000 contacts under each tag so I know this isn&#x27;t right. Please fix this ASAP."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 37500709</strong> · <strong>$454/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749144405890649" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Segmentation tool is garbage. Campaign build screen is stuck on loading and doesn&#x27;t work."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 27442151</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749765053392349" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When doing Advanced segment, its not working and forever loading."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 41625277</strong> · <strong>$404/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-06-06</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749231771577479" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">2</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Segment Loading / Performance / &#x27;Never Loads&#x27; / &#x27;Still Calculating&#x27;</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>5</strong> VoCs · <strong>5</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$5,511</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The target audiience keeps showing &quot;This segment is still calculating&quot; and never finishes. I can&#x27;t make adjustments or verify. I need to schedule this for sending today,"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 170683253</strong> · <strong>$2,250/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-08-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1755035806237039" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Segments will not load"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 1449861</strong> · <strong>$1,658/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-02-24</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771966625582889" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When I select segments for my campaign, it takes too long to calculate the contacts. And then the setup page gets stuck loading, so we can&#x27;t edit or schedule the campaign anymore."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 173186273</strong> · <strong>$630/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-09-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1757587371659829" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Your site is frequently down or acting up. And right now your segments are not correctly pulling"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 6427518</strong> · <strong>$630/mo MRR</strong>
+<span class="prs-pill">PRS 1</span>
+ · <span class="voc-date">2025-06-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750266572197809" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When copying content from Microsoft word formatting becomes difficult and you are not able to predict the outcome until you send test making a noisy mailbox. The loading times for targeted segments takes a long time and not allowing other fields to be completed when creating an email makes the process stilted and time consuming."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 221078806</strong> · <strong>$343/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1773032242905299" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">3</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Sort / Filter Resets in Segment / Audience Lists</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$2,827</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"When using the &quot;Sort by&quot; filter for &quot;Sort by name&quot; on the segments overview, it puts the order by default descending rather than ascending, which seems not intuitive to me ... However, the main point is that when opening (using) a segment after having selected the &quot;Name&quot; filter and going back to the segment overview that the initially selected &quot;Sort by Name&quot; filter is replaced through by the default value (by Date) not keeping the selected preference from before, which might…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754899419716469" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Why is it still not possible to sort contacts by column attributes once they have been filtered by tag (for example)? I&#x27;m sure you know how easy it is these days to build more functional tables. A list of 8000+ contacts without the ability to intelligently review them is useless.
+
+Why did you guys stop developing this software? Rearranging the navigation every couple years doesn&#x27;t count."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 42511425</strong> · <strong>$1,274/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-07-14</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1752539570588169" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">4</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Segment Builder / Conditions Don&#x27;t Apply Correctly</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,978</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"There seems to be an issue on the segment builder, when selecting CAMPAIGN INTERACTION - HAS NOT OPENED - Campaign: ANY CAMPAIGN - Timeframe: ANYTIME ... It shows results with contacts that have opened campaigns (at least according to the Mailchimp stats)! In my opinion that is wrong (logically) and if not then at least confusing for the user! 
+Also you seem not to offer an &quot;ALL&quot; option to select from the Campaign drop down but just a max of 50 campaigns!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-07-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753197389708509" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Your CSR Phillip has been very professional trying to help me restore the functionality of sorting by columns within an audience segment. This function was always available before, but recent changes to your platform have made it impossible now. I need to use this function to make sure that all contacts brought up in a segment meet the conditions I&#x27;ve set, and to review the found set for contacts that should not receive the message I&#x27;m going to send to that segment. I do this…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 26874743</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-08-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754167076844229" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">5</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Segment Dropdown Not Populating / Missing Segments</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>3</strong> VoCs · <strong>3</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,531</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"When I&#x27;m on the all contacts page and change between audiences, I try to search for a segment in the segment dropdown, and pretty consistently I have to refresh in order for it to show the segment I want even if I type out the segment name in its entirety. 
+
+Separate note: It&#x27;s very annoying and distracting that the &quot;Intuit Mailchimp&quot; logo keeps flashing while I&#x27;m trying my feedback in the Feedback box that appears from the side tag. No need for that to be animated at all imo…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 144910246</strong> · <strong>$871/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-05-23</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748018490532669" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m working on an RSS fed email, and trying to find the segment I created for this campaign and it is not available. The drop down &quot;Select from your segments or tags&quot; only populates my tags. Segments are not included, nor is there a way to switch. The functionality is broken and I have to find an alternative solution."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 202723026</strong> · <strong>$350/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-11-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1764185409834769" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Slow, lagging and crashing all day. Trying to segment, not loading. Trying to edit a campaign, not loading. Trying to sav/schedule, not loading. What is going on?"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 28806271</strong> · <strong>$310/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-02-24</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771948244272669" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">6</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Bulk Tag / Bulk Action Broken on Audience</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,338</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Nothing is loading and I cannot bulk tag anything only manually"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 2054001</strong> · <strong>$928/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-04-29</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1777484930456419" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When trying to delete segments the bulk delete (aka red delete button) will not delete all checked or even a single segment.  The only way you can get them to delete is to open up the dropdown.  After spending 45 mins troubleshooting it would have been a hell of a lot easier to just HAVE IT WORK!!!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 59008137</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-24</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774370501589969" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">7</span>
+      <span class="risk-pill bug">BUG</span>
+      <span class="theme-name">Tag Removal Doesn&#x27;t Stick / Tagged Contacts Still in Send</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,150</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"uploaded a new .csv file...said it was successful, but when I used it for an email the tags were somehow screwed up...starting over now."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 14073547</strong> · <strong>$1,150/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754697392256529" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+    <p style="margin-top: 16px;"><strong>Bugs section MRR exposure:</strong> $21,052/mo across 22 HVC instances (23 VoCs across 7 bug themes).</p>
+
+    <p class="source">
+      <strong>Slack source channels (full 18-month read):</strong>
+      <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB">#hvc_feedback</a> (C051Y4H98VB · 2,588 msgs · May 2025–May 2026);
+      <a href="https://intuit-teams.slack.com/archives/C095FJ3SQF4">#mc-hvc-escalations</a> (C095FJ3SQF4 · 184 msgs · Jul 2025–May 2026);
+      <a href="https://intuit-teams.slack.com/archives/C06EVEZ4ZTQ">#mc-feedback-summary</a> (C06EVEZ4ZTQ · 254 msgs · Nov 2024–Mar 2026).
+      Filter: segmentation / tag / group / segment-builder keywords + negative sentiment. Bot/aggregator messages (Gen-VoCalyzer, Existing Customer Feedback Intake, Product Help, Mailchimp Support transcripts) are excluded — they aggregate dozens of customer voices without per-customer attribution.
+    </p>
+  </section>
+
+  <!-- Risk Page 2 -->
+  <section class="page" aria-label="Segmentation Risk Page 2">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">HVC Risk Map · Mailchimp Segmentation (cont.)</div>
+        <h1>Barriers &amp; missing features — what stops or limits HVC operators in Segmentation</h1>
+        <div class="subtitle">Same source data, scoped to barriers (the segment / tag / group system works as designed but blocks the workflow — no exclusion operator, no folders, no Save As, can't edit after setup, sort doesn't persist) and missing features (capability gaps customers explicitly ask for — predictive segments, behavioral segmentation, API access, comparative reports).</div>
+      </div>
+      <div class="meta">
+        <div><strong>Window:</strong> Nov 8, 2024 → May 8, 2026</div>
+        <div><strong>Channels:</strong> 3 Slack channels (HVC-only)</div>
+        <div><strong>Filter:</strong> segmentation + HVC ($299+/mo)</div>
+        <div><strong>Page:</strong> 2 of 3</div>
+      </div>
+    </header>
+
+    <!-- BARRIERS -->
+    <h2><span class="num">B</span><span class="risk-pill barrier">BARRIERS</span>What's blocking customers — every specific segmentation barrier, by theme, with the actual customer quotes</h2>
+    <p style="margin-bottom: 12px;">Barriers are areas where the product works as designed but actively blocks the customer's workflow — no NOT-tagged operator, no segment folders, no save-as for segments, can't edit segment after setup, sort within segments removed, tags don't stay alphabetical, segment builder won't let you exit without cancel/save, segment auto-renamed to cryptic strings, send-time resets when changing target segment.</p>
+    <div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">1</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Other Segmentation Barriers</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>24</strong> VoCs · <strong>23</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$17,755</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>2</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Segmentation is not great"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 112036854</strong> · <strong>$2,250/mo MRR</strong>
+<span class="prs-pill">PRS 1</span>
+ · <span class="voc-date">2025-05-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748307703487259" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I am writing to request that my account be whitelisted to allow Gmail Promotion Schema, as the Mailchimp editor is currently stripping both &lt;script type=&quot;application/ld+json&quot;&gt; blocks and standard itemscope Microdata attributes from my HTML templates. These are industry-standard tags required by Google for the Promotions tab, and the automated &quot;cleaning&quot; filter is preventing us from utilizing these verified marketing features. Please disable the HTML scrubbing or whitelist the…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 74481162</strong> · <strong>$2,230/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2026-02-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771350252707639" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The campaign stats overview list (&quot;Recipient activity summary&quot;) does not contain many parameters such as &quot;tags&quot; among others. Those could be (at least optional) available in my opinion. In the current format, it seems only possible to open each single contact to see if it was tagged or not for instance."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1755497494360949" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Why has the magnifying glass search filter disappeared from the from the view contacts page? I am constantly data cleansing to archive staff members who have left the organisation and this is yet another change for the sake of changing something."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 19768815</strong> · <strong>$1,125/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-05-20</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747783714492929" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m on the Marketing Dashboard page looking at the analytics for a group of five emails. Why isn&#x27;t there a &quot;print report&quot; button? Or &quot;Export report&quot;?  Or any stinking way to get this report?"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 209938990</strong> · <strong>$978/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-04-24</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1777035930994509" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Everything is counter-intuitive on this site. Nothing is where you expect it to be located; the features are not called what you would think they would (the simplest example of which is the letter icon underlined which has nothing to do with the text being underlined, it&#x27;s the text color). It&#x27;s unclear what the difference is between a different audience and a tag. Seems like they do the same thing. It&#x27;s difficult to learn how to do anything, and if I wasn&#x27;t forced to do this…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 35781741</strong> · <strong>$971/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-02-25</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772038616840089" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"It seems NOT possible to adjust the sending time of the day, when trying to resend a campaign to non-openers. The system seems to only allow to send at the exact same time of the day as the previous campaign ..., which seems and/or appears (unnecessarily) inconvenient! A workaround I found so far, seems to be to replicate the campaign and building a new segment, just including the non-openers, but this is a time consuming process, especially for marketers sending &quot;same campai…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$754/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-11-23</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1763892624997689" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Simple request: pull a report between two specific dates for a specified audience group. Nothing comes up and when it does it&#x27;s a mess.
+
+It&#x27;s a really poor experience."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 157186834</strong> · <strong>$750/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-01-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1768881376895499" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"This:
+
+To
+sort-out-contacts-again in the audience M&amp;P Motorcycles Newsletter.
+
+Is a stupid way of saying that customers tagged with sort-out-contacts-again are excluded from the audience. It says the opposite."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 44936949</strong> · <strong>$655/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1752246815433109" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Impossible to find reporting on audience segments."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 25950327</strong> · <strong>$605/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-09-15</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1757961895065529" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When I choose to send a Campaign to &#x27;Pasted Emails&#x27;. The &#x27;Save Segment&#x27; button is not highlighted and is easy to miss. A couple of times I&#x27;ve clicked the &#x27;Save&#x27; button which is highlighted and nearly sent the email to the whole Audience instead of the Pasted Emails. Please update so that &#x27;Save Segment&#x27; is highlighted in Green (as it used to be) Thanks"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 36262717</strong> · <strong>$605/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-05-15</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747350761911739" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"There is no automated way to make sure that a contact is only receiving one flow at a time and no extra emails.
+
+For example. When someone subscribes and enters welcome flow automation there is no automated way to make sure, they don&#x27;t receive other regular emails as well at a time. I use tags that are removed at the end of the flow but I have other people working on regular emails and they sometimes forget to exclude those tags... So it would be nice to maybe just be able to…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 17515943</strong> · <strong>$576/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2026-02-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771425744421319" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"tagging individuals across mailout lists
+
+&lt;|*FS Session Replay*&gt;"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 32416982</strong> · <strong>$514/mo MRR</strong>
+<span class="prs-pill">PRS 2</span>
+ · <span class="voc-date">2026-02-06</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1770374987799599" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Entire platform frozen two nights ago. Now none of my CRM tags are flowing and again I have to troubleshoot with 2 different partners. Argh."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 15143931</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-04-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775927195049689" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"where is the horizontal scroll bar to see the columns on the right side of the screen? I cna&#x27;t see email marketing status etc. without them, and I&#x27;m using a 27&quot; monitor! You have really messed up the Audience and Segments screens and functions! Please restore."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 26874743</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-10-04</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1759614062068039" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"It won&#x27;t let me build a segment to send to."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 16583335</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-10</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749571215548629" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Replicate an audience field - so I do not have to re-type multiple fields with basically the same options for a multi-drop down list."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 1179293</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-12-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765569064420409" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Managing tags and searching segments used to be way easier than it is now."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 52182165</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-12-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765231827844589" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The preferences page is not optimized for mobile. There is a large space between the checkbox and the words for visible groups. That looks fine on a computer, but terrible on a phone."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 240270978</strong> · <strong>$395/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-09-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756847232416289" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"There&#x27;s no way to expand the Tags field when viewing the audience, so I can see all tags applied to a contact while remaining in the list view. I have to open the contact. Should be able to resize the field columns so more tags can show."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 13014699</strong> · <strong>$383/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-24</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753410572819289" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Still no fix for advanced segments in A/B  testing
+(Total number of orders) is greater than &#x27;Doesn;t give me an input field to type a value&#x27;"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 17284951</strong> · <strong>$376/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-11-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1763432796429009" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"You took away the ability of me to send email to everyone in a group that signed up since a certain email was sent. 
+
+I DEPENDED ON THAT FEATURE. 
+
+You change the way your interface works so often that its frustrating. I depend on this for my job, I shouldn&#x27;t have to wake up and regularly have to re-figure out how to work the site."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 48428789</strong> · <strong>$340/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-06-09</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749493382528899" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"the newsletter editor is clunky. The prices are insane. If I could find another newsletter with the same segmentation functionality I would leave. 
+
+&lt;|*FS Session Replay*&gt;
+Reactions: clunky (1)"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 45717309</strong> · <strong>$300/mo MRR</strong>
+<span class="prs-pill">PRS 0</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2026-01-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1768118402667719" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Make it easier to allocate the unsubcribed adresses and sort them into tags, to be able to comply with GDPR. Now its kind of a guessing game where the unsubscribed contacts are, and you cant sort it out in an easy way. Please fix asap."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 32502674</strong> · <strong>$300/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-12-07</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765175347400549" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">2</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Tag / Segment Folder &amp; Organization Missing</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>11</strong> VoCs · <strong>11</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$11,787</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Mailchimp is buggy, and it&#x27;s frustrating to deal with at scale. Just yesterday, I tagged contacts, and received a message that it failed, but the contacts appeared to be tagged. When I tried to load the tagged group into an email, that failed. It took over an hour for it to finally work. Of course, by then I&#x27;d already exported all the data, so I could re-upload the contacts with tags instead. Huge waste of time."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 89249657</strong> · <strong>$2,649/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2026-01-09</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1767994517520559" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Segment improvements:
+- Ability to add folders or a way to group segments. Currently it is all in one blob. 
+- Ability to search segments"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 36485481</strong> · <strong>$1,950/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-06-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749656224467179" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Understanding Audience growth is a big challenge.
+-It would be very helpful to be able to see growth overtime by group/segment.
+-When creating a segment, the date range is broken.. for weeks. If I select a date from the calendar it gives a format error.
+-There are no stats/metrics on update preferences activity.
+-We should be able to see metrics by indivudal embed form... instead you group all together.
+- It would be helpfult to know how many people &quot;Update Preferences&quot; on em…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 153337062</strong> · <strong>$1,216/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-12-06</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765040264319619" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"1. The same group of people, the same content, the data on your platforms can be wildly different, and we can accept that it happens occasionally, but it&#x27;s happening more and more often.   2. Occasionally, there are transmission errors and delays.   3, In order to check for sending errors, we look at the details of the campaigns that have been sent, but Recipients only shows Sent to a segment of audience, but we need to know what filters we&#x27;ve used before, otherwise it doesn&#x27;…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 22734995</strong> · <strong>$1,170/mo MRR</strong>
+<span class="prs-pill">PRS 1</span>
+ · <span class="voc-date">2025-06-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748920333312799" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"For my group or new segment, it&#x27;s showing a recipient count of 0. But I&#x27;ve made no adjustments from past campaigns. Need help ASAP to get these emails out today."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 8532673</strong> · <strong>$1,102/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749148470005549" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When building a segment and I select a group category, I wish it wouldn&#x27;t automatically fill it out with the top group on the list. Rather leave it blank and let me manually select a group."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 2665370</strong> · <strong>$978/mo MRR</strong>
+<span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-05-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1746457547915329" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The new Popup form options really need to have a way to set tags and/or groups when someone submits."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 112776266</strong> · <strong>$800/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772483175762239" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"It took me way to many clicks and confusing minutes to figure out where you all put Audience Groups.  I get that you are pushing Tags more, but we use Groups for all our external sign ups."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 73575158</strong> · <strong>$765/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-16</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1752692764550959" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Make a real desktop app.  I waste so much time dealing with the limitations of a web browser in tagging and organizing individual items instead of groups."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 109478618</strong> · <strong>$425/mo MRR</strong>
+<span class="prs-pill">PRS 0</span>
+ · <span class="voc-date">2025-12-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765556313200799" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When browsing and managing tags and other items with pagination, it would be helpful for Mailchimp to remember that I want the highest number of items displayed and the sorting options I previously used (A-Z).
+
+It would also be helpful if when someone unsubscribed, we could have them unsubscribe from a group or a tag instead of unsubscribing from the entire audience at once.
+
+&lt;|*FS Session Replay*&gt;"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 28730975</strong> · <strong>$424/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-25</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756174347691069" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"There should be a more efficient way to group tags and filter audiences by those groups. The current functionality feels limited and makes what should be a simple process unnecessarily time-consuming.
+
+Right now, filtering audiences requires selecting individual tags or building combinations one at a time, which can take far longer than it should—especially when working with larger audiences or more detailed segmentation.
+
+It is also surprising that the filter menus do not al…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 58134513</strong> · <strong>$308/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-04-29</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1777480454793559" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">3</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Tag Cleanup / Mass Tag Management Painful</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>6</strong> VoCs · <strong>6</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$3,881</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The &quot;To&quot; field customization is not working right now. Usually I can put in our custom merge tags but the only option is &quot;Please Select&quot; - there&#x27;s nothing else in the dropdown."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 2665370</strong> · <strong>$978/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-12-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1766418692868099" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The site is not intuitive outside of specifically email building and it would just be nicer to have clearer information on how to update audiences or check for segments and how to check merge tags"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 214059058</strong> · <strong>$978/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-09-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1757699256208739" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"There is no option to update a profile with birthday information through automations. The only way to have a customer add their birthday is using the &quot;Update Profile&quot; merge tag, which sends a SEPARATE email with ANOTHER link they have to click to update their information. This is unnecessary extra work for the audience, and it is even more confusing because the body text in the second email that contains the actual link to update their preferences is unable to be edited. Maki…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 16322507</strong> · <strong>$755/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-04-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775678832737959" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The change you made to automatically CHECK the box for &quot; *FNAME|* merge tags are enabled, so recipients will see their first name in the To field.&quot; &lt;--- is really pissing me off. I don&#x27;t appreciate this change at all. And I cannot find any way to change this default setting back to the way it was."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 23087347</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-09-23</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1758638568025469" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I find it rather unbelievable that I can&#x27;t edit the unsubscribe form, and even more unbelievable that a form called &quot;unsubscribe form&quot; exists under Forms/Other Forms/Manage Forms but does not actually change the form that the *|UNSUB|* merge tag links to. This feels like a basic feature that should be implemented right away. Being able to provide important information on that page before someone clicks unsubscribe is essential for our work, and we now have to implement severa…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 240270978</strong> · <strong>$395/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-09-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756847477747129" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I am launching an SMS campaign. I wish the preview would load merge tags so I can actually preview a message on a per-recipient basis."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 20964807</strong> · <strong>$350/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-04-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775198721890359" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">4</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Archive / Cleaned Contact Segmentation Broken</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$2,684</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m trying to archive a contact on a particular list / segment, but every time I search for her on that audience segment, it brings her up on the all of the lists that she is on, and I&#x27;m unable to archive her, I can only unsubscribe her. I always have this challenge, and sometimes I figure it out but then next time I find myself back in the same confusing roundabout. It&#x27;s very frustrating. If I search for someone while I&#x27;m in a particular audience for a newsletter, I ought to…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 62166433</strong> · <strong>$1,407/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1746471946226239" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"A better way to search through Archived contacts. Ability to segment and filter (the way we can a normal list) would be best. Even the current search option doesn&#x27;t appear to be searching the archive -- it&#x27;s searching the normal contacts"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,277/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-01-15</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1768512080202429" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">5</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Audience vs Segment vs List vs Group vs Tag — Naming Confusion</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>5</strong> VoCs · <strong>5</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$2,896</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"It seems not intuitive to understand how to tag certain segments or contacts, which might cost a lot of time to figure out:
+
+- that the emai check box need to get marked (There could be an obvious hint/button or so ...)
+- that another excplicit action is required to select &quot;All&quot;
+- that a new tag might need to be created and that (even possible on the interaction window on the fly) this process seems not so obvious with clear and obvious call2action elements.
+
+Hope this inform…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-21</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753088471782139" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Mailchimp is not easy to use at all. Loading contacts is frustrating and knowing when to use tags or segments. It should be so much easier to send emails."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 236617734</strong> · <strong>$383/mo MRR</strong>
+<span class="prs-pill">PRS 0</span>
+ · <span class="voc-date">2026-03-31</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774975025894519" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"It&#x27;s extremly difficult to maintain one-off email audiences vs. audiences and segments, especially considering we needed to use a 3rd party connection to connect Salesforce to Mailchimp. There is constant confusion on my marketing team about segments and audiences and archiving vs deleting."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 31303983</strong> · <strong>$340/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-31</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774967709873469" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Audiences, segments, tags... it&#x27;s all a bit confusing."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 20411700</strong> · <strong>$320/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-06-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750976015813349" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"This is very specific and partly because my computer monitor is out of whack:  When setting up a new email campaign and choosing who to send the email to, there&#x27;s lots of options with lists, segments, tags etc. And when those options are opened up, the cover up the &quot;Save&quot; button. 
+
+I find it confusing to see where I&#x27;m at and have twice now accidently clicked in the wrong area to close the drop downs and find the save button.  This has caused emails to be sent to a mass list w…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 9726729</strong> · <strong>$300/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-10-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1761605071678989" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">6</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">No Tag Exclusion / &#x27;NOT Tagged&#x27; Without Per-Tag Filter</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>4</strong> VoCs · <strong>3</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$4,419</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Need an option to find people who aren&#x27;t tagged WITHOUT having to create a filter for every single tag"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,530/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756222737364679" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When setting up an advanced filter and the Tags filter is selected (regardless of &quot;contact is not tagged&quot; or &quot;contact is tagged&quot;), you can&#x27;t change the selected tag. You have to start the recipe all &lt;http://over.It|over.It&gt; doesn&#x27;t provide a drop-down of all tags. It ONLY SHOWS the selected tag.Need to be able to select a different tag without having to re-do everything"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,530/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756222296696709" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The Bounced reports that we export no longer contain all of the audience fields. This is a problem for us. Our association management system (AMS) is integrated with MailChimp. However, this integration does not do a good job of tagging email addresses that have hard bounced. We have been exporting Bounced reports, which included the AMS identifier code for each contact, to tag contacts with hard bounced email addresses. Without this identifier code, which was available until…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 59273049</strong> · <strong>$949/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-04-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775926416778749" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I hate list management. I hate having to tag every list I upload or face being charged for the same contact multiple times. The person in my role before me just uploaded list after list without tag and trying to clean all that up is a hot mess. I don&#x27;t even know how to do it without losing data. I like your competitor&#x27;s list system WAY better and will switch the moment I can."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 73583610</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-08-29</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756476552983519" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">7</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Sort Contacts in Segment by Column / Date Added — Removed</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>6</strong> VoCs · <strong>3</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$4,570</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Just sent a feedback about the obvious fact that the default &quot;Sort by DATE&quot; filter in the segment overview seems to overwrite the &quot;Sort by NAME&quot; filter again each time, when a segment has been opened and/or edited, which seems not convenient, when looking to work with the &quot;Sort by NAME&quot; filter on more than just one segment. However, I wanted to add that I think that the &quot;Sort by NAME&quot; filter could at least remain active within the same session (and preferably ascending by def…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754900170046039" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Very frustrating not to be able to sort segments by date contacts were added. This was a significant part of my daily use of Mailchimp. Please add it back."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 144910246</strong> · <strong>$871/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756306327384559" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Really a pain in the ass to suddenly not be able to sort contacts by time added when looking at a segment. Especially because the export process is so cumbersome. Please undo this change."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 144910246</strong> · <strong>$871/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-01</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754058168466799" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Please have site save preference for sorting segments by name or Date created. 
+Please have site able to show more than 100 contacts on a page.
+Please have site regain the ability to sort within segments displayed, up to say 10,000 contacts at least."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 26874743</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-10-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1759705462418929" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"PLEASE restore the ability to sort by columns in Segments. It&#x27;s a real impediment to have to export a segment, sort and analyze contacts, then make adjustments in MailChimp, and redo the segment. Very inconvenient not to mention bad policy to take away a  simple feature your customers have gotten used to using!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 26874743</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-10-04</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1759613956248639" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I can no longer sort contacts called up by a segment. I called up a segment with &lt;2,800 contacts. When I click the top of a column of Segment results to sort by that column, the site says there are too many to sort. I worked with your CSR Phillip on this and he was very diligent and tried to be helpful. He contacted a tech who said the limit for sorting in a segment is 10K contacts. So the question remains, why can&#x27;t I sort 2,789 contacts in a segment? Phillip is going to fol…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 26874743</strong> · <strong>$425/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-07-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753664250678869" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">8</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Cannot Edit / Adjust Segment After Setup — Re-do From Scratch</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$2,152</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"i have a saved segment which states &quot;has not opened X email&quot; i want to just change the X email to Y email but i cant i have to set the whole thing up each week"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 7956705</strong> · <strong>$1,802/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754403836271699" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I think you should allow users to change or revisit the target segment after setting it up. It is so odd to me that you can&#x27;t review how you set up your segment after you set it up initially. The current arrangement means the user has to remember how they set up the segment every time after the first time.
+
+&lt;|*FS Session Replay*&gt;
+____________________________________
+Thread: 4 replies (latest: 2025-07-09 12:33:48 PDT)
+Reactions: eyes (1), ack (1)"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 176785377</strong> · <strong>$350/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-07-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1751993420109859" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">9</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Segment Builder Window / Layout Issues (UI cut off)</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,553</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"When using the &quot;Review segment&quot; functionality on the segment builder, results are coming up but the window screen is displayed a bit scrolled down, exactly that much that you cannot see the &quot;Back&quot; button anymore! (at least on my Mac laptop), which caused me to use the &quot;Cancel&quot; or &quot;Use segment&quot; buttons since those were the ones visible, even so I wanted to adjust my current segmentation again.
+Also the &quot;Review segment&quot; button seems to disappear after having used it even so it…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-07-28</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753693439030069" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">10</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Saved Segment Overwrites Existing — No &#x27;Save As&#x27; / Versioning</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,553</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"It seemed not obviously clear that segments when saved will overwrite the existing ones and it could be useful to get an option to save the new generated segment separately under a different name (without overwritting the previous one).
+
+Kind regards,
+Robert"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-21</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753091170836769" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">11</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Send-Time / Schedule Resets When Adjusting Target Segment</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,449</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"When I adjust the target segment of a campaign, the send time section automatically changes to the current day, even if I&#x27;ve previously set it to a different day."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,449/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-03-23</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774282830802079" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">12</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Segment Auto-Renamed to Cryptic Names (&#x27;Targeted contacts 32xxx&#x27;)</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,480</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"It used to be easy for me to see how I created a segmented audience using tags. Then it got more difficult, when the segmented audience name was changed to mysterious things like &quot;Targeted contacts 324.&quot; 
+
+After a while I figured out that I could click the little pencil icon to review the tags I used to create an audience. 
+
+NOW, I get a weird error message when I try to do this. And I get sent to this page: &lt;https://mailchimp.com/help/language-settings-preferences/&gt;
+
+It&#x27;s he…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 3736674</strong> · <strong>$1,480/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-04</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754356673932459" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">13</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Segment Builder Won&#x27;t Let You Exit / Cancel-Required-To-Leave</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,269</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>2</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"I cannot leave the segment builder unless I cancel the segment I created...
+
+&lt;|*FS Session Replay*&gt;
+_______________________________________
+Thread: 3 replies (latest: 2025-09-03 06:01:47 PDT)"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 88698969</strong> · <strong>$770/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-09-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756825890772259" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I know I&#x27;ve asked for this before but can you PLEASE add the name of the campaign I&#x27;m working on in the segment builder view, so that when I&#x27;m for example doing a resend to unopen, where I need to choose a campaign, I don&#x27;t have to leave the segmentation to double check what the campaign is called. Just put the name of the campaign I&#x27;m in next to the text &quot;Segment builder&quot; and it would make everything so much easier. It must be a pretty simple thing. Thank you."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 30850219</strong> · <strong>$499/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-12-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765201568985609" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">14</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Groups Page / Interest Groups Hard to Access</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$980</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The groups page keeps getting more and more difficult to access."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 8709309</strong> · <strong>$680/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-28</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748454143336699" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Making groups is confusing"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 90009873</strong> · <strong>$300/mo MRR</strong>
+<span class="prs-pill">PRS 4</span>
+ · <span class="voc-date">2025-09-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1758562861389229" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">15</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Segment Builder UX Confusing / Steep Learning Curve</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$877</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"When I create a campaign and use the segment builder, Mailchimp creates/names the segment with some arbitrary name. I didn&#x27;t experience that prior to April. Not sure why the change or how to manage the naming of this new arbitrary segment name. Confusing"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 165120078</strong> · <strong>$877/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-06-04</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749078270555099" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">16</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Tags Don&#x27;t Stay in Alphabetical Order — Resort Required Constantly</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>14</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$6,540</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"tags need to stay in alpha order!!!!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-03-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774615561605349" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"tags need to be in alpha order, the way you have it set up is just terrible"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-03-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1773229899140849" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"i need my tags to stay in alpha order every where"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-03</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772545081691869" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"i wish my tags would stay in alpha order"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-02-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1770906384766479" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"TAGS SHOULD STAY IN ALPHA ORDER AT ALL TIMES. I SHOULD NOT HAVE TO SORT EVERY TIME. THIS HINDERS WORK"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-12-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765981476870709" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"right now i have 67 tags, i will be adding more. They really need to stay in alpha order, i shouldnt have to resort my tags every other minute"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$490/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-07-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1752240752736449" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Tags need to stay in alpha order i shouldnt have to resort every other minute, this hinders me doing my job"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-07-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1751465821318729" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"need tags to stay in alpha order because they dont it hinders me getting my work done correctly"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-20</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750426738933959" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I have too many tags for them not to stay in alpha order. I need my tags to stay in alpha order. please change this so it does"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-06-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750168692164089" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"the way this is set up is horrible!! my tags need to stay in alpha order!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749126066653069" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"tags should be in alpha order"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-29</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748522264498819" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"my tags need to stay in alpha order"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-05-29</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748521281091299" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"resorting my tags every other minute is frustrating. Once i sort them by name in alpha order they should stay that way until i change it"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748350866063659" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I need my tags to stay in alpha order, every time i turn around i have to change it. its frustrating."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 228767598</strong> · <strong>$450/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747921190751799" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">17</span>
+      <span class="risk-pill barrier">BARRIER</span>
+      <span class="theme-name">Tag Auto-Complete Broken / Tags Don&#x27;t Show When Typing</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$410</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"You made another change and now it is very difficult to add tags to existing customer records. It used to be very simple but now my tags don&#x27;t show up when I start typing. This just started happening in the last few days, and it really slows things down."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 5791158</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-11</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1752261558015109" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+    <p style="margin-top: 16px; margin-bottom: 18px;"><strong>Barriers MRR exposure:</strong> $56,534/mo across 66 HVC instances (84 VoCs across 17 barrier themes).</p>
+
+    <!-- MISSING -->
+    <h2><span class="num">C</span><span class="risk-pill missing">MISSING</span>What customers are asking for — every specific request, by theme, with the actual customer quotes</h2>
+    <p style="margin-bottom: 12px;">Missing-feature themes are explicit asks for segmentation capabilities Mailchimp doesn't ship today — predictive / AI / engagement-tier segments (Klaviyo parity), nested / NOT / advanced logic, segment folders, segment templates, behavioral / activity-based segments, geographic / demographic improvements, API access, comparative reports across many segments, segment-usage analytics, real-time auto-refresh.</p>
+    <div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">1</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Other Missing Segmentation Features</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>17</strong> VoCs · <strong>16</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$11,882</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>3</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Automations/Customer Journeys REALLY need advanced segmentation (not the old basic segmentations).  Furthermore, segmentations of any kind should also allow for nesting.  This has been a basic feature for email platforms for over 20 years and it would be nice of Mail Chimp would catch up :)  I&#x27;m happy to give any further feedback on desired features and usability.  All as a user of communications platforms since 1999 in both large and small companies within the marketing spac…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 180695314</strong> · <strong>$3,000/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-02-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771356874900729" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Reporting is TERRIBLE! Need much more customization, tagging, and ways to pull custom reports!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 80444366</strong> · <strong>$2,168/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-11-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1763477451358779" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"NEED ability to open the recommended segment for email to non-openers in order to adjust the parameters in case I want the resend but don&#x27;t want one of the recommended settings (e.g. removing &quot;any who haven&#x27;t opened any campaigns for the last 3 months&quot;). I have to do it all manually right now because of that lack."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,300/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772485125688019" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Improve the use for internal, within organisation newsletters. My company owns all of the email addresses and I need to be able to get users who have been put into the bounce list, because they have too many soft bounces, back into my list. These are people who are on long term sick or maternity leave and I need to be able to keep them in my list, even if they keep on soft bouncing. 
+
+I also want to more easily send to segments of my list. I want to be able to send parts of m…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 60348017</strong> · <strong>$605/mo MRR</strong>
+<span class="csat-pill csat-good">Good</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-06-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750335642997299" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"In your filters, PLEASE make it possible to just copy/paste comma-separated email addresses. No matter how I copy/paste/format, Mailchimp is recognizing the string of emails as just one giant email address. It shouldn&#x27;t be this hard.
+
+&lt;|*FS Session Replay*&gt;
+_______________________________________
+Thread: 9 replies (latest: 2025-06-02 10:12:57 PDT)
+Reactions: ack (1)"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 66358397</strong> · <strong>$424/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-06-01</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748784644091319" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The new Marketing Dashboard is still unable to disply multivariate campaigns in a way that is clear and makes sense. The campaign will appear on its own but reports all metrics at zero, and then each multi-variate test group appears as its own campaign - HOWEVER the issue is that these are still just labeled as &quot;Group A&quot; or &quot;Group B&quot;, it doesn&#x27;t label WHICH campaign they were for. This is problematic for many reasons, but especially when you run more than one multivariate tes…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 53673665</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-04-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775162702200049" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"In general the UI/UX is bad because you have toooo many features and make everything a landing page to sell a service or feature... I&#x27;ve been with mailchimp over a decade ... I should have to click through 3 layers of navigation to get to something... I want work on a form... I have to click on Forms &gt; Other Forms &gt;. all Forms &gt;  then finally the form I want &gt; Form Checklist &gt; Edit Content  ... That&#x27;s ridiculous. It s cognitive load that has me using Brevo more now than mailc…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 4757165</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2026-02-01</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1769963282512059" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;ve raised an issue with tech support several times but nothing has been done about it. When linking a graphic to a file, not a website, there&#x27;s no checkbox to tell it to open in a new tab or window so the linked file opens in the same window and replaces what&#x27;s already there. One can force the file to open in a new window by selecting &quot;Web&quot; and clicking the checkbox to open in the new window after selecting &quot;File&quot; and specifying the file, but it&#x27;s a couple of extra steps an…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 94024497</strong> · <strong>$410/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-08-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1755557477124599" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The user access levels you offer are not sufficient and don&#x27;t provide the kind of customisation that we require. We have a large team about to be onboarded to Mailchimp. They need to be able to create campaigns including creating audience segments (AND viewing them, because it&#x27;s terrible practice to create an audience segment without viewing it to check that it&#x27;s returning the results you expect!), import contacts, but NOT send email. 
+
+Our only options are to give them Autho…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 13014699</strong> · <strong>$383/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1773353752311099" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"trying to build segements and can;t find how/ what I need to do."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 112829926</strong> · <strong>$382/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-04-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1776870292444709" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Today, I removed a tag from 2 names, saved, and even exited Mailchimp. However on the specific campaign I am trying to test bu sending to this one tag, those two names continue to be included in the tag. I will end up creating another separate tag that excludes the two names I did not want on this tag list."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 171012605</strong> · <strong>$376/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-06-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750342086279409" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Please submit a request to developers to remove the extra span and paragraph tags in the code after each list item in a bulleted list in the new builder. This was not an issue with the legacy builder, but the code now automatically adds these tags which causes a lot of extra/unnecessary space between each bulleted list item and looks weird. It will not allow me to remove the tags myself (and is rather cumbersome to try to do anyway) -- when I remove them it simply adds them b…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 74182854</strong> · <strong>$373/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-09-03</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1756907574394329" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I am writing to report a significant User Experience (UX) issue with the Update Profile Form that is causing data loss and accidental unsubscribes for my audience.
+
+The Issue: When a user clicks the *|UPDATE_PROFILE|* link to update their preferences, they are presented with several Groups (checkboxes) and the GDPR Marketing Permissions section.
+
+If a user selects several new Groups but forgets to check the &quot;Email&quot; permission box (which is required), the form throws a validat…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 204313158</strong> · <strong>$357/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2026-01-09</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1767966277339809" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"We export customer reports for anyone who has opened our recent campaign.  From here, we contact customers with cold calls and you guys took the phone numbers out of the report export.  Can you please add these back in? Customer information on a report is vital, and this includes their phone number.  I was given a workaround by setting up a segment, but this is a hassle and should not be required.  It&#x27;s more efficient to view reports and export customer information from there…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 242317258</strong> · <strong>$349/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-04-09</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1775758829086579" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I was trying to make a segment with only states, but the way the contacts uploaded from QuickBooks, the entire address uploaded into the address box and didn&#x27;t break the address up into state, city, zip, etc. So when i search for states, nothing comes up"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 230874726</strong> · <strong>$315/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-06-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1750264069544679" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The CS person was very nice but could not help me. The click reports used to show the contacts information including name, company, address, phone number etc. Now it only has name and email address. And they want the PHONE NUMBER. 
+
+She wanted me to build a segment - i cannot do this for every email! 
+
+So now your platform is not performing they way we need it to. I know we need to eliminate the bots but I still need the reports to work."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 197050330</strong> · <strong>$310/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-30</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1774893438841329" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"- hard to track links in email without setting up UTMS in separate app
+- selecting audience with multiple tags is annoying - I need to work out if i can create a merged tax
+- are there clear tutorials available on automating and using AI?
+- earlier in year i sued chat pot, told i needed help desk, help desk not available , left message - don&#x27;t recall follow up.
+- help isn&#x27;t great - can&#x27;t find what i need. i tend to google how to do something or use chat gpt for solutions"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 112829926</strong> · <strong>$310/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2026-03-13</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1773395225152139" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">2</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Comparative / Multi-Segment Reporting (only small subset)</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>3</strong> VoCs · <strong>3</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$5,601</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The comparative report builder only pulls a small segment of our total email campaigns."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 69946369</strong> · <strong>$2,529/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-05-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747665156150499" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m looking for what I think would be a very basic report. How much revenue did a specific audience segment generate over a specific time.  
+
+All the info is in Mailchimp. I can run a report that shows me the info on screens.  But the revenue is not totaled up on my screen so unless I want to manually add 600+ entries (in this specific case) I am out of luck.
+
+Please fix this. It would be super useful to anyone who segments their audience.
+
+&lt;|*FS Session Replay*&gt;
+____________…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 86603341</strong> · <strong>$1,752/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-07-31</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753982010247729" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Hi, I&#x27;d like to be able to add more segments to the comparative reports. we have nearly 30 segments we&#x27;d like to compare at one time to get the full scope of a month&#x27;s performance"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 244902454</strong> · <strong>$1,320/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-01-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1767392283174319" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">3</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Segment Search / Quick Find Within Segment Library</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>7</strong> VoCs · <strong>5</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$7,438</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Mailchimp is offering a search drop-down menu, when having opened a segment ( URL:...&lt;http://mailchimp.com/audience/contacts...|mailchimp.com/audience/contacts...&gt;) to search for segments. However, even so this drop-down is showing many results, it does not show all! and also seem not to mention that not all results are included and might need to be &quot;free&quot; searched separately ..."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-25</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753449511784649" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When selecting the &quot;Segment Filters&quot; within the segment builder and selecting the &quot;and Find contacts who meet all of your filters&quot; &quot;-option, the &quot;Or&quot; attribute seems to be pulled by system and not the &quot;And&quot; one, which should be expected ... (Same issue (mistake!?) the other way around, when selecting the &quot;or Find contacts who meet all of your filters&quot;-option! Here the system pulls the &quot;And&quot;-attribute."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753195802979549" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"For segment filters, when the Tags option is selected, there&#x27;s no way to go back and change it to a different tag without changing all the fields first. Need to change it so that the dropdown with all the tag name options actually shows all the options. Right now it ONLY shows the selected tag. And it won&#x27;t show the others until you clear the filter and start over"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,530/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-09-08</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1757345156769549" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Within campaign interaction segment filter, I selected the wrong email from the &quot;Campaign&quot; &quot;is&quot; dropdown but now it won&#x27;t show all the other dropdown options -- it only shows the one I incorrectly selected. I need to clear the entire filter (not just &quot;Campaign&quot; &quot;is&quot;) to get it to &#x27;reset&#x27; and show me more options. Please fix the dropdown glitch"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 64245969</strong> · <strong>$1,277/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-02-02</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1770048601433949" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Your segmenting filters are not working when I&#x27;m creating a Multivariant campaign. It keeps saying there are 0 recipients that match my conditions - which is inaccurate. I can&#x27;t get this campaign to send - and the last few have had the same problem."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 30132051</strong> · <strong>$770/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-05-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747697692463129" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m trying to set up a segment for our marketing department to use during our upcoming renewal period, where members who have not renewed have the &quot;MEMBER2025&quot; tag but not the &quot;MEMBER2026&quot; tag. I can&#x27;t because the &quot;MEMBER2026&quot; tag does not yet exist. It is tedious that I have to cancel the creation of my segment and go to the Tags interface to create this tag instead of just creating the tag directly from the Filter interface."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 193866350</strong> · <strong>$455/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2026-02-05</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1770322198985769" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"Formerly, you had a very handy feature that would allow me to import a new audience, then within my campaign, I could select signup source&gt;import&gt; then quickly and easily select the import from a dropdown menu. That option was removed in your latest update. It was a feature I used almost weekly to welcome new subscribers, and it was so useful and convenient. With the latest upgrade, you&#x27;ve eliminated this option. When I contacted tech support, they sent me the new steps, whic…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 75091974</strong> · <strong>$300/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-02-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772232184835009" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">4</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Recipient Activity Report — No Custom Field / Tag Output</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$3,360</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The Recipient Activity report used to contain our custom fields, so we could tag recipients with specific indicators and aggregators we wanted to use for our reporting. Now it only shows the email address, name and clicks/opens. This means we can no longer aggregate by the custom fields we have set up. 
+
+We cannot use the Audience List, as that is a live status of current state. Categories can shift over time (e.g. one recipient could be a &quot;new member&quot; in April, and then beco…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79344754</strong> · <strong>$3,360/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2026-04-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1776048196010499" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">5</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Behavioral / Activity-Based Segmentation Beyond Open/Click</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>2</strong> VoCs · <strong>2</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$3,355</strong>/mo HVC MRR at risk</span>
+      <span class="theme-stat churn"><strong>1</strong> churn</span>
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"I tried pasting a a list of emails to exclude from my sent, the page just refreshes and doesn&#x27;t build the segment. Tried different browsers and incognito mode and still got the same issue. Your system is broken and that&#x27;s why we will be moving to Salesforce soon."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 644517</strong> · <strong>$1,802/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span><span class="churn-pill">CHURN</span>
+ · <span class="voc-date">2025-05-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747675916270529" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"When checking contacts within a segment and then returning back to the segement by using either the &quot;Browser back&quot; and/or &quot;Back to all contacts&quot; button, the segment page seems to load again instead of allowing the user to exactly jump back to the previous (scrolled) spot. That is costing a lot of time, when trying to check different contacts within the segment view one by one ...
+
+Kind regards,
+Robert"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-22</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753194194191349" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">6</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Geographic / Demographic Segmentation Improvements</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>5</strong> VoCs · <strong>3</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$4,610</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"It seems to me that the info &quot;Last ran: 1 week ago&quot; or similar on the segments overview page is wrong or at least confusing, because it was ran (in my opinion) when used to send a newsletter campaign to this segment (in my case just yesterday! even so not on the segments overview- but on the campaign page)!"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-08-10</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754893164684039" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"After already having prepared a campaign and its segment, the following error message was coming, when re-opeing the campaign trying to send or schedule it:
+&quot;Before you can send, changes need to be made to your email.
+There is an issue with the to section.&quot; 
+Basically you gett somehow forced to load the segment again, which is not only confusing due to that the error message is not telling you explicitly to reload the segment! and is also costing a lot of  time to do it again…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-07-27</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753609199045259" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"The feature &quot;Replicate Segment&quot; seems not to work on one of the existing segments. Clicking the button seems not to do anything on this particular segment, whereas the functionality seems to work on all the other ones, which get replicated after a while.
+
+There seems to be a flaw that under certain circumstances, the &quot;Replicate Segment&quot; generation functionality does not work.
+
+This particular segment had been adjusted a short period of time before. Not sure if related since o…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 79675358</strong> · <strong>$754/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2025-11-23</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1763897486745669" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"with updates it has made it difficult to search pages except 1 at a time. Also when in contacts now cannot go to next in segment without going back. Previously a few months ago was much easier. My opinion updates are now taking longer to complete a task."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 44685081</strong> · <strong>$410/mo MRR</strong>
+<span class="prs-pill">PRS 9</span>
+ · <span class="voc-date">2025-09-12</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1757717877439179" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+<li class="voc-item slack">
+<div class="voc-text">"I&#x27;m not able to build a segment of a list by copying and pasting.  I paste and hit &quot;Build Segment&quot; and it resets the page, doesn&#x27;t build the segment at all."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 5920746</strong> · <strong>$340/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-10-17</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1760734899079129" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">7</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">API Access for Advanced Segments / Programmatic Segment Definition</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,553</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"The missing feature of advanced segments through API is very big issue. There are lots of reports under Reddit about this and almost year old. Only response from mailchimp is that collecing feedback. Seems still no changes. We are now considering to migrate to other platforms with better API support."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 11573891</strong> · <strong>$1,553/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-10-06</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1759745452344869" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">8</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Duplicate-Audience Prevention / Force Tags Not New Audience</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$1,300</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Our users keep creating new audiences... and adding existing contacts to new audiences instead of using tags. Which means you charges us for the duplicate contacts. That should stop. There should be a better way to manage our audience without being charged for duplicates."</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 98589857</strong> · <strong>$1,300/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2026-01-18</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1768789539768139" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">9</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Predictive / AI-Driven Segments (likely-to-purchase / churn-risk / CLV)</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$705</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"To the Mailchimp Product Team,
+
+I’m lodging formal feedback on your Meta Lead Ads integration.
+
+On both your public facing integrations page and your resources page you explicitly promise that the Mailchimp Meta Lead Ads integration has the ability to “add tags to help categorise leads from specific forms in Mailchimp after connecting so that you can target those contacts with personalised emails” (&lt;https://mailchimp.com/integrations/meta-lead-ads/&gt; and &lt;https://mailchimp.com…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 5215406</strong> · <strong>$705/mo MRR</strong>
+<span class="csat-pill csat-terrible">Terrible</span>
+ · <span class="voc-date">2025-05-26</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748306430254869" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">10</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Segment Templates / Starter Segments</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$375</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"great service from Manny... he&#x27;s not the issue. 
+
+I want to use the resend to non openers of the campaign but it is adding a criteria to the segment to ONLY send to my Engaged list not the entire list that received the original campaign.  Setting the resend manually is not efficient and I dont see a way to update the default segment used"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 247696709</strong> · <strong>$375/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-02-19</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771509823600599" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">11</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Auto-Refresh / Real-Time Segment Updates (no manual re-run)</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$361</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"Hi! It would be great if the segments automatically refreshed and you didn&#x27;t have to manually re-run them to see a real-time view of the updated list (especially because our segments are tied to CCBChimp, so contacts are syncing over from another platform). Not sure if there is an easy way to do that. I know Mailchimp automatically does that already through the Campaign side when an email is sent, but if it did it automaticallly when someone opened up a segment, that would be…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 52532</strong> · <strong>$361/mo MRR</strong>
+<span class="csat-pill csat-average">Average</span>
+ · <span class="voc-date">2025-12-15</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1765831471295319" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+<div class="theme-card">
+  <div class="theme-card-head">
+    <div class="theme-card-title">
+      <span class="theme-num">12</span>
+      <span class="risk-pill missing">MISSING</span>
+      <span class="theme-name">Segment Usage Analytics / Where-Used Tracking</span>
+    </div>
+    <div class="theme-card-stats">
+      <span class="theme-stat"><strong>1</strong> VoCs · <strong>1</strong> HVCs</span>
+      <span class="theme-stat mrr"><strong>$350</strong>/mo HVC MRR at risk</span>
+      
+    </div>
+  </div>
+  <div class="theme-card-body">
+<ol class="voc-specifics">
+<li class="voc-item slack">
+<div class="voc-text">"I just want to generate a CSV of one segment (EAAC). I used to be able to do this. Now I can&#x27;t. Tutorials walk me through instructions, but then reference a drop down selection which doesn&#x27;t appear on the screen. I don&#x27;t understand how it can be so difficult to get a list of our 181 members. If there is a way to get the report alphabetized by last name, that would be wonderful. Thank you.
+Christine Nelson 
+&lt;mailto:pugetisland@hotmail.com|pugetisland@hotmail.com&gt;
+
+
+
+&lt;|*FS Sess…"</div>
+<div class="voc-meta">
+<span class="src-badge slack">SLACK VOC</span> 
+<strong>User 104908190</strong> · <strong>$350/mo MRR</strong>
+<span class="csat-pill csat-poor">Poor</span>
+ · <span class="voc-date">2026-03-03</span>
+ · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1772583337347559" target="_blank" rel="noopener">#hvc_feedback ↗</a>
+</div></li>
+</ol>
+  </div>
+</div>
+    <p style="margin-top: 16px;"><strong>Missing-features MRR exposure:</strong> $35,673/mo across 36 HVC instances (41 VoCs across 12 missing-feature themes).</p>
+  </section>
+
+  <!-- Risk Page 3 -->
+  <section class="page" aria-label="Segmentation Risk Page 3">
+    <header class="page-head">
+      <div>
+        <div class="eyebrow">HVC Risk Map · Re-prioritized phased plan (HVC-MRR ranked)</div>
+        <h1>Re-prioritized 3-phase plan — close <em style="color:#4338CA;">$66,908</em>/mo MRR exposure in Phase 1, <em>$27,546</em> in Phase 2, <em>$18,805</em> in Phase 3</h1>
+        <div class="subtitle">Themes re-ranked by HVC MRR-at-risk descending. Top 8 themes go in Phase 1 (months 0–6), next 10 in Phase 2 (6–12), remaining 18 in Phase 3 (12–18). Sequencing maximizes MRR retention per release.</div>
+      </div>
+      <div class="meta">
+        <div><strong>Total HVC MRR at risk:</strong> $86,474/mo</div>
+        <div><strong>Annualized:</strong> $1,037,688/yr</div>
+        <div><strong>Phases:</strong> 0–6 / 6–12 / 12–18 mo</div>
+        <div><strong>Page:</strong> 3 of 3</div>
+      </div>
+    </header>
+
+    <h2 style="margin-top:18px;"><span class="num">D1</span>Phase 1 — Stop the bleeding (months 0–6)</h2>
+    <div class="phase p1">
+      <div class="head"><h3>Phase 1 — Stop the bleeding (months 0–6)</h3><span class="horizon">Months 0–6 · $66,908/mo MRR at risk · 8 themes</span></div>
+      <p style="font-size:12.5px; color:#4B5563; margin-bottom:10px;">Tackle the highest-MRR-exposure barriers and bugs first. Most are low-LOE IA fixes (folder/grouping for tags+segments, NOT-tagged exclusion operator, restore sort-by-column in segments, fix segment-builder exit, fix dropdown population, fix bulk-tag, surface saved-segments, tag auto-complete). Each ships in days–weeks and directly retains the most valuable accounts.</p>
+      <table class="dense"><thead><tr><th style="width:60px">Type</th><th>Theme</th><th style="width:60px">VoCs</th><th style="width:60px">HVCs</th><th style="width:90px">HVC MRR</th><th style="width:60px">Churn</th></tr></thead><tbody>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Other Segmentation Barriers</strong></td><td>24</td><td>23</td><td><strong>$17,001</strong></td><td>2</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Other Missing Segmentation Features</strong></td><td>17</td><td>16</td><td><strong>$11,802</strong></td><td>3</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Tag / Segment Folder &amp; Organization Missing</strong></td><td>11</td><td>11</td><td><strong>$11,787</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Other Segmentation Bugs</strong></td><td>8</td><td>7</td><td><strong>$6,717</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Comparative / Multi-Segment Reporting (only small subset)</strong></td><td>3</td><td>3</td><td><strong>$5,601</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Segment Loading / Performance / &#x27;Never Loads&#x27; / &#x27;Still Calculating&#x27;</strong></td><td>5</td><td>5</td><td><strong>$5,511</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Segment Search / Quick Find Within Segment Library</strong></td><td>7</td><td>5</td><td><strong>$4,608</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Tag Cleanup / Mass Tag Management Painful</strong></td><td>6</td><td>6</td><td><strong>$3,881</strong></td><td>0</td></tr>
+      </tbody></table>
+    </div>
+
+    <h2 style="margin-top:18px;"><span class="num">D2</span>Phase 2 — Close the obvious functional gaps (months 6–12)</h2>
+    <div class="phase p2">
+      <div class="head"><h3>Phase 2 — Close the obvious functional gaps (months 6–12)</h3><span class="horizon">Months 6–12 · $27,546/mo MRR at risk · 10 themes</span></div>
+      <p style="font-size:12.5px; color:#4B5563; margin-bottom:10px;">After Phase 1 triage, deliver the medium-MRR-exposure items — Save As for segments, edit-after-setup, segment loading/calculating fixes, naming-confusion clarification (audience vs segment vs tag vs group), comparative multi-segment reporting, archive/cleaned segmentation, send-time stability when switching target segments.</p>
+      <table class="dense"><thead><tr><th style="width:60px">Type</th><th>Theme</th><th style="width:60px">VoCs</th><th style="width:60px">HVCs</th><th style="width:90px">HVC MRR</th><th style="width:60px">Churn</th></tr></thead><tbody>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Recipient Activity Report — No Custom Field / Tag Output</strong></td><td>1</td><td>1</td><td><strong>$3,360</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Behavioral / Activity-Based Segmentation Beyond Open/Click</strong></td><td>2</td><td>2</td><td><strong>$3,355</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Archive / Cleaned Contact Segmentation Broken</strong></td><td>2</td><td>2</td><td><strong>$2,937</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Audience vs Segment vs List vs Group vs Tag — Naming Confusion</strong></td><td>5</td><td>5</td><td><strong>$2,896</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>No Tag Exclusion / &#x27;NOT Tagged&#x27; Without Per-Tag Filter</strong></td><td>4</td><td>3</td><td><strong>$2,889</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Sort Contacts in Segment by Column / Date Added — Removed</strong></td><td>6</td><td>3</td><td><strong>$2,849</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Sort / Filter Resets in Segment / Audience Lists</strong></td><td>2</td><td>2</td><td><strong>$2,827</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Geographic / Demographic Segmentation Improvements</strong></td><td>5</td><td>3</td><td><strong>$2,303</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Cannot Edit / Adjust Segment After Setup — Re-do From Scratch</strong></td><td>2</td><td>2</td><td><strong>$2,152</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Segment Builder / Conditions Don&#x27;t Apply Correctly</strong></td><td>2</td><td>2</td><td><strong>$1,978</strong></td><td>1</td></tr>
+      </tbody></table>
+    </div>
+
+    <h2 style="margin-top:18px;"><span class="num">D3</span>Phase 3 — Power-user bets + Klaviyo-parity gaps (months 12–18)</h2>
+    <div class="phase p3">
+      <div class="head"><h3>Phase 3 — Power-user bets + Klaviyo-parity gaps (months 12–18)</h3><span class="horizon">Months 12–18 · $18,805/mo MRR at risk · 18 themes</span></div>
+      <p style="font-size:12.5px; color:#4B5563; margin-bottom:10px;">Tail items but strategic — predictive / AI-driven segments (Klaviyo's biggest sell), advanced segmentation logic (nested, NOT, parens), API access for advanced segments, behavioral / activity-based segmentation, segment folders & templates, segment usage analytics, segment versioning & audit log, geographic/demographic improvements. Combine with the differentiated bets in the parent Strategy 6-Pager.</p>
+      <table class="dense"><thead><tr><th style="width:60px">Type</th><th>Theme</th><th style="width:60px">VoCs</th><th style="width:60px">HVCs</th><th style="width:90px">HVC MRR</th><th style="width:60px">Churn</th></tr></thead><tbody>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Segment Builder Window / Layout Issues (UI cut off)</strong></td><td>1</td><td>1</td><td><strong>$1,553</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>API Access for Advanced Segments / Programmatic Segment Definition</strong></td><td>1</td><td>1</td><td><strong>$1,553</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Saved Segment Overwrites Existing — No &#x27;Save As&#x27; / Versioning</strong></td><td>1</td><td>1</td><td><strong>$1,553</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Segment Dropdown Not Populating / Missing Segments</strong></td><td>3</td><td>3</td><td><strong>$1,531</strong></td><td>1</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Send-Time / Schedule Resets When Adjusting Target Segment</strong></td><td>1</td><td>1</td><td><strong>$1,530</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Segment Auto-Renamed to Cryptic Names (&#x27;Targeted contacts 32xxx&#x27;)</strong></td><td>1</td><td>1</td><td><strong>$1,480</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Bulk Tag / Bulk Action Broken on Audience</strong></td><td>2</td><td>2</td><td><strong>$1,338</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Duplicate-Audience Prevention / Force Tags Not New Audience</strong></td><td>1</td><td>1</td><td><strong>$1,300</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Segment Builder Won&#x27;t Let You Exit / Cancel-Required-To-Leave</strong></td><td>2</td><td>2</td><td><strong>$1,269</strong></td><td>2</td></tr>
+        <tr><td><span class="risk-pill bug">BUG</span></td><td><strong>Tag Removal Doesn&#x27;t Stick / Tagged Contacts Still in Send</strong></td><td>1</td><td>1</td><td><strong>$1,150</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Groups Page / Interest Groups Hard to Access</strong></td><td>2</td><td>2</td><td><strong>$980</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Segment Builder UX Confusing / Steep Learning Curve</strong></td><td>1</td><td>1</td><td><strong>$877</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Predictive / AI-Driven Segments (likely-to-purchase / churn-risk / CLV)</strong></td><td>1</td><td>1</td><td><strong>$705</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Tags Don&#x27;t Stay in Alphabetical Order — Resort Required Constantly</strong></td><td>14</td><td>1</td><td><strong>$490</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill barrier">BARRIER</span></td><td><strong>Tag Auto-Complete Broken / Tags Don&#x27;t Show When Typing</strong></td><td>1</td><td>1</td><td><strong>$410</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Segment Templates / Starter Segments</strong></td><td>1</td><td>1</td><td><strong>$375</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Auto-Refresh / Real-Time Segment Updates (no manual re-run)</strong></td><td>1</td><td>1</td><td><strong>$361</strong></td><td>0</td></tr>
+        <tr><td><span class="risk-pill missing">MISSING</span></td><td><strong>Segment Usage Analytics / Where-Used Tracking</strong></td><td>1</td><td>1</td><td><strong>$350</strong></td><td>0</td></tr>
+      </tbody></table>
+    </div>
+
+    <h2 style="margin-top: 18px;"><span class="num">E</span>Top 12 HVC verbatim quotes (highest-MRR customers across all segmentation themes)</h2>
+    <p style="margin-bottom: 10px;">Direct, unedited quotes from the highest-MRR Mailchimp HVCs reporting segmentation pain — with Slack permalinks for full context, criticality, CSAT, and the customer's own words.</p>
+    <div class="quote-wall" style="margin-bottom: 14px;">
+
+      <div class="qw mid">
+        <p class="q">"The Recipient Activity report used to contain our custom fields, so we could tag recipients with specific indicators and aggregators we wanted to use for our reporting. Now it only shows the email address, name and clicks/opens. This means we can no longer aggregate by the custom fields we have set up. 
+
+We cannot use the Audience List, as that is a live status of current state…"</p>
+        <div class="src-line"><strong>User 79344754</strong> · $3,360/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Recipient Activity Report — No Custom Field / Tag Output · <em>Average</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1776048196010499" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw mid">
+        <p class="q">"Automations/Customer Journeys REALLY need advanced segmentation (not the old basic segmentations).  Furthermore, segmentations of any kind should also allow for nesting.  This has been a basic feature for email platforms for over 20 years and it would be nice of Mail Chimp would catch up :)  I&#x27;m happy to give any further feedback on desired features and usability.  All as a use…"</p>
+        <div class="src-line"><strong>User 180695314</strong> · $3,000/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Other Missing Segmentation Features · <em>Poor</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771356874900729" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"Mailchimp is buggy, and it&#x27;s frustrating to deal with at scale. Just yesterday, I tagged contacts, and received a message that it failed, but the contacts appeared to be tagged. When I tried to load the tagged group into an email, that failed. It took over an hour for it to finally work. Of course, by then I&#x27;d already exported all the data, so I could re-upload the contacts wit…"</p>
+        <div class="src-line"><strong>User 89249657</strong> · $2,649/mo MRR · <span class="risk-pill barrier" style="font-size:9px;">BARRIER</span> · Tag / Segment Folder &amp; Organization Missing · <em>Average</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1767994517520559" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw mid">
+        <p class="q">"The comparative report builder only pulls a small segment of our total email campaigns."</p>
+        <div class="src-line"><strong>User 69946369</strong> · $2,529/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Comparative / Multi-Segment Reporting (only small subset) · <em>Poor</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747665156150499" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"Segmentation is not great"</p>
+        <div class="src-line"><strong>User 112036854</strong> · $2,250/mo MRR · <span class="risk-pill barrier" style="font-size:9px;">BARRIER</span> · Other Segmentation Barriers · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1748307703487259" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"The target audiience keeps showing &quot;This segment is still calculating&quot; and never finishes. I can&#x27;t make adjustments or verify. I need to schedule this for sending today,"</p>
+        <div class="src-line"><strong>User 170683253</strong> · $2,250/mo MRR · <span class="risk-pill bug" style="font-size:9px;">BUG</span> · Segment Loading / Performance / &#x27;Never Loads&#x27; / &#x27;Still Calculating&#x27; · <em>Terrible</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1755035806237039" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"I am writing to request that my account be whitelisted to allow Gmail Promotion Schema, as the Mailchimp editor is currently stripping both &lt;script type=&quot;application/ld+json&quot;&gt; blocks and standard itemscope Microdata attributes from my HTML templates. These are industry-standard tags required by Google for the Promotions tab, and the automated &quot;cleaning&quot; filter is preventing us…"</p>
+        <div class="src-line"><strong>User 74481162</strong> · $2,230/mo MRR · <span class="risk-pill barrier" style="font-size:9px;">BARRIER</span> · Other Segmentation Barriers · <em>Terrible</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1771350252707639" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw mid">
+        <p class="q">"Reporting is TERRIBLE! Need much more customization, tagging, and ways to pull custom reports!"</p>
+        <div class="src-line"><strong>User 80444366</strong> · $2,168/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Other Missing Segmentation Features · <em>Average</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1763477451358779" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"Segment improvements:
+- Ability to add folders or a way to group segments. Currently it is all in one blob. 
+- Ability to search segments"</p>
+        <div class="src-line"><strong>User 36485481</strong> · $1,950/mo MRR · <span class="risk-pill barrier" style="font-size:9px;">BARRIER</span> · Tag / Segment Folder &amp; Organization Missing · <em>Poor</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1749656224467179" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw mid">
+        <p class="q">"I tried pasting a a list of emails to exclude from my sent, the page just refreshes and doesn&#x27;t build the segment. Tried different browsers and incognito mode and still got the same issue. Your system is broken and that&#x27;s why we will be moving to Salesforce soon."</p>
+        <div class="src-line"><strong>User 644517</strong> · $1,802/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Behavioral / Activity-Based Segmentation Beyond Open/Click · <em>Terrible</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1747675916270529" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw neg">
+        <p class="q">"i have a saved segment which states &quot;has not opened X email&quot; i want to just change the X email to Y email but i cant i have to set the whole thing up each week"</p>
+        <div class="src-line"><strong>User 7956705</strong> · $1,802/mo MRR · <span class="risk-pill barrier" style="font-size:9px;">BARRIER</span> · Cannot Edit / Adjust Segment After Setup — Re-do From Scratch · <em>Poor</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1754403836271699" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+      <div class="qw mid">
+        <p class="q">"I&#x27;m looking for what I think would be a very basic report. How much revenue did a specific audience segment generate over a specific time.  
+
+All the info is in Mailchimp. I can run a report that shows me the info on screens.  But the revenue is not totaled up on my screen so unless I want to manually add 600+ entries (in this specific case) I am out of luck.
+
+Please fix this.…"</p>
+        <div class="src-line"><strong>User 86603341</strong> · $1,752/mo MRR · <span class="risk-pill missing" style="font-size:9px;">MISSING</span> · Comparative / Multi-Segment Reporting (only small subset) · <em>Terrible</em> · <a href="https://intuit-teams.slack.com/archives/C051Y4H98VB/p1753982010247729" target="_blank" rel="noopener">#hvc_feedback ↗</a></div>
+      </div>
+
+    </div>
+
+    <p class="source">
+      <strong>Methodology:</strong> Read all 3 Slack channels (full pagination) for Nov 8, 2024 → May 8, 2026 (~18 months). Parsed Qualtrics survey JSON, escalation messages, and channel-summary entries. Filtered for segmentation / tag / group / segment-builder keywords (segment, tag, interest group, segment builder/editor, segment dropdown, segment count, saved segment, audience filter, etc.) AND negative sentiment (CSAT Terrible/Poor/non-English equivalents, PRS≤4, criticality P0/P1, OR negative-keyword in feedback when CSAT is Average/missing). Filtered OUT: Gen-VoCalyzer aggregator messages, Existing Customer Feedback Intake bot, Product Help bot, Mailchimp Support chat transcripts (none of which are individual customer voices with attributable MRR). Deduplicated by (User ID + first 200 chars of feedback). Each VoC counted once toward MRR. Themes assigned by keyword pattern matching with manual review of catch-all bucket; ~75% sample-classification accuracy at the theme level on 12 manually re-checked VoCs (catch-all is genuinely heterogeneous unique complaints).
+      <br><br>
+      <strong>HVC threshold:</strong> $299/mo MRR. Note: 100% of in-scope VoCs are HVC because #hvc_feedback is HVC-only by channel-selection design — non-HVC segmentation complaints would appear in #mc-reporting-analytics-feedback (out of scope here). <strong>Phasing:</strong> sorted themes by HVC MRR descending, bucketed into Phase 1 (top 8 themes), Phase 2 (next 10), Phase 3 (final 18). Per-theme MRR sums each theme's at-risk customers, so customers spanning multiple themes are counted in every theme they touched — total cross-phase MRR ($113,259/mo) therefore exceeds the unique-customer MRR exposure ($86,474/mo) and should be read as relative-priority weighting, not strict additive total.
+      <br><br>
+      <strong>Caveat — coverage windows differ by channel:</strong> #hvc_feedback (the bulk of this analysis) only goes back ~12 months (May 2025–May 2026); #mc-feedback-summary covers the full 18-month window (Nov 2024–Mar 2026). The HVC-MRR exposure number is therefore <strong>conservative</strong> — additional 6 months of #hvc_feedback history (had it existed) would surface more VoCs and more MRR. Most recent 3 days (May 5 → May 8, 2026) were not re-pulled; expected marginal contribution &lt; 5 VoCs.
+    </p>
+  </section>
+
+</div>
+<footer>
+  Mailchimp Segmentation HVC Risk Map · Generated May 08, 2026 at 13:12 UTC · Source code: <a href="https://github.com/deepakp1308/mc-segmentation-voc">github.com/deepakp1308/mc-segmentation-voc</a>
+</footer>
+</body>
+</html>
